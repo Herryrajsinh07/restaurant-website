@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QUINOVA KICHENMenu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to right,#0b0b0b,#123524);
+    color:#fff;
+}
+.header{
+    padding:30px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.header h1{
+    font-family:'Playfair Display',serif;
+    color:#d4af37;
+    letter-spacing:3px;
+}
+.back{
+    color:#d4af37;
+    text-decoration:none;
+    font-size:14px;
+}
+table{
+    width:90%;
+    margin:20px auto;
+    border-collapse:separate;
+    border-spacing:20px;
+}
+td{
+    background:#0f1f17;
+    border:1px solid #1f3b2a;
+    text-align:center;
+    padding:15px;
+    width:25%;
+    transition:0.3s;
+}
+td:hover{
+    transform:translateY(-5px);
+    border-color:#d4af37;
+}
+td img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:4px;
+}
+td h4{
+    margin:10px 0 5px;
+    font-family:'Playfair Display',serif;
+    font-size:15px;
+    color:#d4af37;
+}
+.price{
+    font-size:13px;
+    opacity:0.8;
+}
+input[type="checkbox"]{
+    margin-top:10px;
+    transform:scale(1.2);
+}
+.order-bar{
+    position:sticky;
+    bottom:0;
+    background:#111;
+    padding:20px;
+    text-align:center;
+    border-top:1px solid #222;
+}
+.order-bar span{
+    font-size:16px;
+    color:#d4af37;
+    margin-right:20px;
+}
+.order-btn{
+    padding:10px 30px;
+    background:#d4af37;
+    border:none;
+    cursor:pointer;
+    font-size:14px;
+}
+.table-box{
+    width:260px;
+    margin:20px auto;
+    text-align:center;
+}
+.table-box label{
+    display:block;
+    margin-bottom:10px;
+    font-size:14px;
+    color:#d4af37;
+}
+.table-box select{
+    width:100%;
+    padding:12px;
+    background:#111;
+    border:1px solid #d4af37;
+    color:#fff;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>QUINOVA KICHEN</h1>
+    <a href="newone.html" class="back">← Back to Home</a>
+</div>
+
+<div class="table-box">
+<label>Select Your Table</label>
+<select id="table">
+<option value="">-- Choose Table --</option>
+<option>Table 1</option>
+<option>Table 2</option>
+<option>Table 3</option>
+<option>Table 4</option>
+<option>Table 5</option>
+</select>
+</div>
+
+<table>
+
+<tr>
+<td><img src="Paneer Tikka Royale.jpg"><h4>Paneer Tikka Royale</h4><div class="price">₹420</div><input type="checkbox" data-name="Paneer Tikka Royale" data-price="420" onclick="calcTotal()"></td>
+<td><img src="Truffle Butter Naan.jpg"><h4>Truffle Butter Naan</h4><div class="price">₹180</div><input type="checkbox" data-name="Truffle Butter Naan" data-price="180" onclick="calcTotal()"></td>
+<td><img src="Stuffed Mushroom Delight.jpg"><h4>Stuffed Mushroom Delight</h4><div class="price">₹360</div><input type="checkbox" data-name="Stuffed Mushroom Delight" data-price="360" onclick="calcTotal()"></td>
+<td><img src="Wild Mushroom Risotto.jpg"><h4>Wild Mushroom Risotto</h4><div class="price">₹720</div><input type="checkbox" data-name="Wild Mushroom Risotto" data-price="720" onclick="calcTotal()"></td>
+</tr>
+
+<tr>
+<td><img src="Saffron Vegetable Biryani.jpg"><h4>Saffron Vegetable Biryani</h4><div class="price">₹580</div><input type="checkbox" data-name="Saffron Vegetable Biryani" data-price="580" onclick="calcTotal()"></td>
+<td><img src="Paneer Labadbar.jpg"><h4>Paneer Lababdar</h4><div class="price">₹520</div><input type="checkbox" data-name="Paneer Lababdar" data-price="520" onclick="calcTotal()"></td>
+<td><img src="Thai Green Veg Curry.jpg"><h4>Thai Green Veg Curry</h4><div class="price">₹580</div><input type="checkbox" data-name="Thai Green Veg Curry" data-price="580" onclick="calcTotal()"></td>
+<td><img src="PAV.jpg"><h4>Pav-Bhaji</h4><div class="price">₹190</div><input type="checkbox" data-name="Grilled Vegetable Steak" data-price="690" onclick="calcTotal()"></td>
+</tr>
+
+<tr>
+<td><img src="Chocolate Lava Cake.jpg"><h4>Chocolate Lava Cake</h4><div class="price">₹320</div><input type="checkbox" data-name="Chocolate Lava Cake" data-price="320" onclick="calcTotal()"></td>
+<td><img src="Rose Pistachio Kulfi.jpg"><h4>Rose Pistachio Kulfi</h4><div class="price">₹260</div><input type="checkbox" data-name="Rose Pistachio Kulfi" data-price="260" onclick="calcTotal()"></td>
+<td><img src="Berry Cheesecake.jpg"><h4>Berry Cheesecake</h4><div class="price">₹350</div><input type="checkbox" data-name="Berry Cheesecake" data-price="350" onclick="calcTotal()"></td>
+<td><img src="Gold Dust Brownie.jpg"><h4>Gold Dust Brownie</h4><div class="price">₹390</div><input type="checkbox" data-name="Gold Dust Brownie" data-price="390" onclick="calcTotal()"></td>
+</tr>
+
+<!-- ✅ Gujarati Famous Items Added -->
+
+<tr>
+<td><img src="dhokla.jpg"><h4>Khaman Dhokla</h4><div class="price">₹140</div><input type="checkbox" data-name="Khaman Dhokla" data-price="140" onclick="calcTotal()"></td>
+<td><img src="fafda.jpg"><h4>Fafda Jalebi</h4><div class="price">₹180</div><input type="checkbox" data-name="Fafda Jalebi" data-price="180" onclick="calcTotal()"></td>
+<td><img src="Thepla.jpg"><h4>Methi Thepla</h4><div class="price">₹120</div><input type="checkbox" data-name="Methi Thepla" data-price="120" onclick="calcTotal()"></td>
+<td><img src="undhiyu.jpg"><h4>Surti Undhiyu</h4><div class="price">₹320</div><input type="checkbox" data-name="Surti Undhiyu" data-price="320" onclick="calcTotal()"></td>
+</tr>
+
+<tr>
+<td><img src="khandvi.jpg"><h4>Khandvi</h4><div class="price">₹160</div><input type="checkbox" data-name="Khandvi" data-price="160" onclick="calcTotal()"></td>
+<td><img src="sev-tameta.jpg"><h4>Sev Tameta</h4><div class="price">₹240</div><input type="checkbox" data-name="Sev Tameta" data-price="240" onclick="calcTotal()"></td>
+<td><img src="dal-dhokli.jpg"><h4>Dal Dhokli</h4><div class="price">₹260</div><input type="checkbox" data-name="Dal Dhokli" data-price="260" onclick="calcTotal()"></td>
+<td><img src="basundi.jpg"><h4>Basundi</h4><div class="price">₹220</div><input type="checkbox" data-name="Basundi" data-price="220" onclick="calcTotal()"></td>
+</tr>
+
+</table>
+
+<div class="order-bar">
+<span>🧾 Total: ₹<span id="total">0</span></span>
+<button class="order-btn" onclick="openConfirm()">🛒 Place Order</button>
+</div>
+
+<script>
+function calcTotal(){
+let total=0;
+let items=[];
+document.querySelectorAll('input[type="checkbox"]:checked')
+.forEach(item=>{
+let name=item.dataset.name;
+let price=Number(item.dataset.price);
+total+=price;
+items.push({name,price});
+});
+document.getElementById("total").innerText=total;
+localStorage.setItem("items",JSON.stringify(items));
+localStorage.setItem("subtotal",total);
+}
+
+function openConfirm(){
+let tableNo=document.getElementById("table").value;
+let total=document.getElementById("total").innerText;
+if(tableNo===""){alert("Please select table number");return;}
+if(total==0){alert("Please select at least one item");return;}
+localStorage.setItem("table",tableNo);
+window.location.href="payment.html";
+}
+</script>
+
+</body>
+</html>

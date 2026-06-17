@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QUINOVA KICHEN | AI Luxury Restaurant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0c0c0c;
+    color:#f5f5f5;
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+/* ===== SUBTLE LUXURY BACKGROUND ANIMATION ===== */
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle, rgba(212,175,55,0.05) 1px, transparent 1px);
+    background-size:60px 60px;
+    animation:bgMove 80s linear infinite;
+    z-index:-1;
+}
+@keyframes bgMove{
+    from{transform:translate(0,0);}
+    to{transform:translate(-300px,-300px);}
+}
+
+/* GOLD CURSOR */
+.cursor{
+    width:18px;
+    height:18px;
+    border:2px solid #d4af37;
+    border-radius:50%;
+    position:fixed;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    transition:0.08s;
+    z-index:9999;
+}
+
+/* HEADER */
+header{
+    padding:30px 80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:absolute;
+    width:100%;
+    z-index:10;
+}
+header h1{
+    font-family:'Playfair Display',serif;
+    color:#d4af37;
+    letter-spacing:3px;
+}
+nav a{
+    margin-left:35px;
+    text-decoration:none;
+    color:#f5f5f5;
+    font-size:14px;
+    transition:0.3s;
+}
+nav a:hover{
+    color:#d4af37;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+               url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c') center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+.hero h2{
+    font-family:'Playfair Display',serif;
+    font-size:56px;
+    margin-bottom:20px;
+}
+.hero p{
+    max-width:650px;
+    margin:auto;
+    font-size:17px;
+    opacity:0.85;
+}
+
+/* SECTION */
+section{
+    padding:100px 80px;
+}
+.section-title{
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    color:#d4af37;
+    margin-bottom:60px;
+}
+
+/* ABOUT */
+.about{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    font-size:16px;
+    opacity:0.85;
+}
+
+/* AI DINING */
+.ai-boxes{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+.ai-box{
+    border:1px solid #222;
+    padding:35px;
+    text-align:center;
+    transition:0.6s;
+    opacity:0;
+    transform:translateY(60px);
+}
+.ai-box.show{
+    opacity:1;
+    transform:translateY(0);
+}
+.ai-box:hover{
+    border-color:#d4af37;
+    transform:rotateY(8deg) scale(1.05);
+    box-shadow:0 0 25px #d4af37;
+}
+
+/* MENU */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+.menu-card{
+    background:#0b0b0b;
+    padding:30px;
+    border:1px solid #222;
+    transition:0.6s;
+    opacity:0;
+    transform:translateY(60px);
+}
+.menu-card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+.menu-card:hover{
+    transform:rotateY(8deg) scale(1.05);
+    box-shadow:0 0 25px #d4af37;
+}
+.menu-card span{
+    color:#d4af37;
+    display:block;
+    margin-top:15px;
+}
+
+/* CHEF */
+.chef{
+    text-align:center;
+}
+
+/* RESERVATION */
+.reservation{
+    background:#111;
+    text-align:center;
+}
+.reservation button{
+    margin-top:30px;
+    padding:14px 45px;
+    background:#d4af37;
+    border:none;
+    color:#000;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    padding:40px;
+    text-align:center;
+    font-size:13px;
+    opacity:0.6;
+}
+
+@media(max-width:768px){
+    header{flex-direction:column;}
+    nav{margin-top:20px;}
+    section{padding:60px 20px;}
+    .hero h2{font-size:40px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<header>
+    <h1>QUINOVA KICHEN</h1>
+    <nav>
+        <a href="newone.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reserved.html">Reserve</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div>
+        <h2>Luxury Dining, A NEW ERA OF TESTE</h2>
+        <p>
+            
+        </p>
+    </div>
+</div>
+
+<section>
+    <h3 class="section-title">Our Philosophy</h3>
+    <p class="about">
+      Customer Happiness – Every guest is special, and their satisfaction is our priority.
+ Hygiene & Excellence – Clean kitchen, safe food, and professional service.
+    </p>
+</section>
+
+
+
+<section class="reservation">
+    <h3 class="section-title">Private Dining & Reservations</h3>
+    <p>Exclusive tables, private events & luxury experiences.</p>
+    <button>BOOK YOUR EXPERIENCE</button>
+</section>
+
+<section style="background:#111; text-align:center;">
+    <h3 class="section-title">Contactless Digital Menu</h3>
+    <p style="max-width:600px; margin:0 auto 30px; font-size:15px; opacity:0.8;">
+        Scan the QR code placed on your table to explore our AI-powered luxury menu.
+        No waiting. No physical menu.
+    </p>
+    <a href="qr.html" style="display:inline-block;padding:14px 40px;border:1px solid #d4af37;color:#d4af37;text-decoration:none;letter-spacing:2px;transition:0.3s;">
+        OPEN QR MENU
+    </a>
+</section>
+
+<footer>
+    © 2026 QUINOVA KICHEN – AI Luxury Restaurant | Crafted for Excellence
+</footer>
+
+<script>
+/* GOLD CURSOR */
+const cursor=document.querySelector(".cursor");
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+/* SCROLL ANIMATION */
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+document.querySelectorAll(".ai-box,.menu-card").forEach(el=>{
+observer.observe(el);
+});
+
+/* AI VOICE WELCOME */
+window.addEventListener("click",()=>{
+const msg=new SpeechSynthesisUtterance
+
+msg.rate=0.9;
+speechSynthesis.speak(msg);
+},{once:true});
+</script>
+
+</body>
+</html>

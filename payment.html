@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ÉLAN | Bill & Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#0c0c0c;
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.box{
+    background:#111;
+    padding:35px;
+    width:400px;
+    border:1px solid #d4af37;
+}
+
+h2{
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    color:#d4af37;
+    margin-bottom:20px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin:6px 0;
+}
+
+hr{
+    border:0;
+    border-top:1px dashed #444;
+    margin:15px 0;
+}
+
+label{
+    font-size:13px;
+    opacity:0.85;
+}
+
+select,input{
+    width:100%;
+    padding:10px;
+    margin:8px 0 15px;
+    background:#000;
+    border:1px solid #333;
+    color:#fff;
+}
+
+.qr{
+    text-align:center;
+    margin:15px 0;
+}
+
+.qr img{
+    width:150px;
+    border:2px solid #d4af37;
+    padding:8px;
+    background:#fff;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#d4af37;
+    border:none;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.note{
+    font-size:12px;
+    opacity:0.7;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Bill Summary</h2>
+
+    <div id="itemList"></div>
+
+    <hr>
+
+    <div class="row">
+        <span>Subtotal</span>
+        <span>₹<span id="subtotal">0</span></span>
+    </div>
+
+    <div class="row">
+        <span>GST (5%)</span>
+        <span>₹<span id="gst">0</span></span>
+    </div>
+
+    <div class="row">
+        <span>Service (10%)</span>
+        <span>₹<span id="service">0</span></span>
+    </div>
+
+    <hr>
+
+    <div class="row" style="color:#d4af37;">
+        <strong>Total Payable</strong>
+        <strong>₹<span id="grand">0</span></strong>
+    </div>
+
+    <hr>
+
+    <h2 style="font-size:18px;">Payment Method</h2>
+
+    <label>Select Payment Mode *</label>
+    <select id="payType" onchange="togglePayment()">
+        <option value="">Select</option>
+        <option value="Cash">Cash</option>
+        <option value="Online">Online (UPI / Bank)</option>
+    </select>
+
+    <div id="cashBox" style="display:none;">
+        <p class="note">💵 Please pay cash at table</p>
+    </div>
+
+    <div id="onlineBox" style="display:none;">
+        <label>UPI ID *</label>
+        <input type="text" id="upi" placeholder="example@upi">
+
+        <div class="qr">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=elan@upi">
+        </div>
+    </div>
+
+    <button onclick="payNow()">Proceed to Pay and Take Receipt</button>
+
+    <p class="note">🔒 Fake payment | Academic Project</p>
+
+</div>
+
+<script>
+
+// LOAD BILL
+let items = JSON.parse(localStorage.getItem("items")) || [];
+let subtotal = Number(localStorage.getItem("subtotal")) || 0;
+let list = document.getElementById("itemList");
+
+items.forEach(i=>{
+    let div=document.createElement("div");
+    div.className="row";
+    div.innerHTML=`<span>${i.name}</span><span>₹${i.price}</span>`;
+    list.appendChild(div);
+});
+
+let gst = Math.round(subtotal*0.05);
+let service = Math.round(subtotal*0.10);
+let grand = subtotal + gst + service;
+
+document.getElementById("subtotal").innerText=subtotal;
+document.getElementById("gst").innerText=gst;
+document.getElementById("service").innerText=service;
+document.getElementById("grand").innerText=grand;
+
+
+// PAYMENT TOGGLE
+function togglePayment(){
+    let t=document.getElementById("payType").value;
+
+    document.getElementById("cashBox").style.display = 
+        t==="Cash" ? "block" : "none";
+
+    document.getElementById("onlineBox").style.display = 
+        t==="Online" ? "block" : "none";
+}
+
+
+// PAYMENT FUNCTION
+function payNow(){
+
+    let t=document.getElementById("payType").value;
+    let upi=document.getElementById("upi").value;
+
+    if(t===""){
+        alert("Please select payment method");
+        return;
+    }
+
+    if(t==="Online" && upi===""){
+        alert("Enter UPI ID");
+        return;
+    }
+
+    localStorage.setItem("paymentMode",t);
+
+    // ORIGINAL FLOW
+    window.location.href="receipt.html";
+}
+
+</script>
+
+</body>
+</html>

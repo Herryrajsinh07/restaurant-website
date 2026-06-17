@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ÉLAN | Kitchen Screen</title>
+<style>
+body{
+background:#000;
+color:#fff;
+font-family:Poppins;
+padding:30px;
+}
+h1{
+color:#d4af37;
+text-align:center;
+}
+.card{
+border:1px solid #d4af37;
+padding:15px;
+margin:15px 0;
+}
+.status{
+color:#7CFF9E;
+}
+</style>
+</head>
+<body>
+
+<h1>Kitchen Orders</h1>
+
+<div id="orders"></div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let box = document.getElementById("orders");
+
+orders.filter(o=>o.status!=="Served").forEach(o=>{
+    let d=document.createElement("div");
+    d.className="card";
+    d.innerHTML=`
+        <b>Order:</b> ${o.orderId}<br>
+        <b>Table:</b> ${o.table}<br>
+        <b>Payment:</b> ${o.payment}<br>
+        <b>Status:</b> <span class="status">${o.status}</span>
+    `;
+    box.appendChild(d);
+});
+</script>
+
+</body>
+</html>

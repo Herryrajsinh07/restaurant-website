@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ÉLAN | Admin Login</title>
+<style>
+body{
+background:#0c0c0c;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Poppins;
+color:#fff;
+}
+.box{
+background:#111;
+padding:40px;
+border:1px solid #d4af37;
+width:300px;
+text-align:center;
+}
+input,button{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+button{background:#d4af37;border:none;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2 style="color:#d4af37">Admin Login</h2>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+    if(user.value=="admin" && pass.value=="1234"){
+        localStorage.setItem("admin","yes");
+        window.location="admin.html";
+    }else{
+        alert("Invalid Login");
+    }
+}
+</script>
+</body>
+</html>

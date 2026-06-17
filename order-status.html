@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ÉLAN | Order Status</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#0c0c0c;
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+}
+
+.box{
+    background:#111;
+    border:1px solid #d4af37;
+    padding:30px;
+    width:360px;
+    text-align:center;
+}
+
+h2{ color:#d4af37; margin-bottom:10px; }
+
+.status{
+    font-size:18px;
+    margin:15px 0;
+}
+
+.time{
+    font-size:26px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.progress{
+    height:8px;
+    background:#333;
+    margin-top:20px;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#d4af37;
+    transition:0.5s;
+}
+
+/* Plate Animation Area */
+.track{
+    margin-top:40px;
+    width:100%;
+    position:relative;
+    height:80px;
+}
+
+.kitchen{
+    position:absolute;
+    left:0;
+}
+
+.table{
+    position:absolute;
+    right:0;
+}
+
+.plate{
+    position:absolute;
+    left:20px;
+    transition: left 6s linear;
+    font-size:28px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Order Status</h2>
+    <p>Table No: <strong id="table"></strong></p>
+
+    <div class="status" id="statusText">Order Placed</div>
+    <div class="time" id="timeText">15:00</div>
+
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+</div>
+
+<div class="track">
+    <div class="kitchen">👨‍🍳 Kitchen</div>
+    <div class="plate" id="plate">🍽</div>
+    <div class="table">🪑 Table</div>
+</div>
+
+<script>
+
+// Table Number
+let table = localStorage.getItem("table") || "N/A";
+document.getElementById("table").innerText = table;
+
+// Order stages
+let stages = [
+    { text:"Order Placed", progress:10 },
+    { text:"Preparing", progress:40 },
+    { text:"Almost Ready", progress:70 },
+    { text:"Serving at Table", progress:90 },
+    { text:"Delivered ✅", progress:100 }
+];
+
+let step = 0;
+
+// 15 minute countdown
+let totalSeconds = 15 * 60;
+let timerEl = document.getElementById("timeText");
+let plate = document.getElementById("plate");
+
+let countdown = setInterval(function(){
+
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds % 60;
+    seconds = seconds < 10 ? "0"+seconds : seconds;
+
+    timerEl.innerText = minutes + ":" + seconds;
+
+    // Color change
+    if(totalSeconds > 600){
+        timerEl.style.color = "#7CFF9E";
+    }
+    else if(totalSeconds > 300){
+        timerEl.style.color = "orange";
+    }
+    else{
+        timerEl.style.color = "red";
+    }
+
+    totalSeconds--;
+
+    if(totalSeconds <= 0){
+        clearInterval(countdown);
+        timerEl.innerText = "🍽 Enjoy your meal!";
+    }
+
+},1000);
+
+
+// Status change every 5 sec (demo)
+function updateStatus(){
+    if(step >= stages.length) return;
+
+    document.getElementById("statusText").innerText =
+        stages[step].text;
+
+    document.getElementById("bar").style.width =
+        stages[step].progress + "%";
+
+    // Move plate when serving stage
+    if(stages[step].text === "Serving at Table"){
+        plate.style.left = "calc(100% - 60px)";
+    }
+
+    step++;
+}
+
+updateStatus();
+setInterval(updateStatus, 5000);
+
+</script>
+
+</body>
+</html>

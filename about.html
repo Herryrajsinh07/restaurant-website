@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QUINOVA KICHEN | AI Luxury Restaurant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0c0c0c;
+    color:#f5f5f5;
+}
+
+/* HEADER */
+header{
+    padding:30px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    width:100%;
+    background:rgba(0,0,0,0.7);
+    z-index:100;
+}
+
+header h1{
+    font-family:'Playfair Display',serif;
+    color:#d4af37;
+    letter-spacing:3px;
+}
+
+nav a{
+    margin-left:30px;
+    text-decoration:none;
+    color:#fff;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#d4af37;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.85)),
+    url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c') center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h2{
+    font-family:'Playfair Display',serif;
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:650px;
+    margin:auto;
+    opacity:0.85;
+}
+
+.hero a{
+    display:inline-block;
+    margin-top:40px;
+    padding:14px 40px;
+    border:1px solid #d4af37;
+    color:#d4af37;
+    text-decoration:none;
+    letter-spacing:2px;
+}
+
+/* SECTION */
+section{
+    padding:100px 20px;
+    text-align:center;
+}
+
+.section-title{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    color:#d4af37;
+    margin-bottom:30px;
+}
+
+/* ABOUT */
+.about{
+    max-width:850px;
+    margin:auto;
+    font-size:16px;
+    line-height:1.8;
+    opacity:0.85;
+}
+
+/* CONTACT */
+.contact{
+    margin-top:40px;
+    line-height:2;
+    font-size:15px;
+}
+
+/* BACK HOME */
+.back-home{
+    margin-top:50px;
+}
+
+.back-home a{
+    padding:14px 40px;
+    border:1px solid #d4af37;
+    color:#d4af37;
+    text-decoration:none;
+    letter-spacing:2px;
+}
+
+/* FOOTER */
+footer{
+    padding:30px;
+    text-align:center;
+    font-size:13px;
+    opacity:0.6;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+    }
+    nav{
+        margin-top:15px;
+    }
+    .hero h2{
+        font-size:38px;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<!-- HEADER -->
+<header>
+    <h1>QUINOVA KICHEN</h1>
+    <nav>
+        <a href="newone.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h2>Luxury Dining A NEW ERA OF TESTE</h2>
+        <p>
+            A premium vegetarian restaurant where 
+            fine-dining, and elegance come together.
+        </p>
+        <a href="menu.html">VIEW MENU</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">About QUINOVA KICHEN</h2>
+    <p class="about">
+     QUINOVA KICHEN is a next-generation luxury vegetarian restaurant where culinary
+        excellence meets artificial intelligence. Our AI-powered systems curate
+        personalized menus, ensuring a perfect balance of taste, nutrition, and presentation.
+        <br><br>
+        Inspired by global fine-dining standards, QUINOVA KICHEN delivers an immersive
+        dining experience through elegant ambience, precision-crafted dishes,
+        and world-class hospitality.
+    </p>
+
+    <!-- CONTACT -->
+    <div class="contact" id="contact">
+        <p><strong style="color:#d4af37;">📍 Address:</strong> QUINOVA KICHEN Luxury Dining, Vaghavadi Road, Bhavnagar</p>
+        <p><strong style="color:#d4af37;">📞 Phone:</strong> +91 98765 43210</p>
+        <p><strong style="color:#d4af37;">📧 Email:</strong> quinovakichen@gmail.com</p>
+    </div>
+
+    <!-- BACK TO HOME -->
+    <div class="back-home">
+        <a href="newone.html">← Back to Home</a>
+    </div>
+</section>
+
+<footer>
+    © 2026 QUINOVA KICHEN – AI Luxury Restaurant | Crafted for Excellence
+</footer>
+
+</body>
+</html>
